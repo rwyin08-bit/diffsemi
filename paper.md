@@ -5,6 +5,7 @@ authors:
     orcid: "0000-0001-7028-3489"
     affiliation: 1
   - name: "Shaowei Zhang"
+    orcid: "0000-0002-5973-8785"
     affiliation: 2
 affiliations:
   - name: "Basic Experiment and Training Center, Hefei University, Hefei 230601, China"
