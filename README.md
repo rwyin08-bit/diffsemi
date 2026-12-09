@@ -1,5 +1,7 @@
 # diffsemi
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24990763.svg)](https://doi.org/10.5281/zenodo.24990763)
+
 Differentiable semi-analytic forward models for reservoir and well-testing
 problems, built on [JAX](https://github.com/google/jax).
 

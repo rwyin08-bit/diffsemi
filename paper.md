@@ -20,6 +20,20 @@ bibliography: paper.bib
 
 `diffsemi` is an open-source Python library that makes semi-analytic reservoir and well-testing forward models differentiable by automatic differentiation. It implements the standard semi-analytic building blocks, line-source (exponential-integral) solutions, modal (eigenfunction) series for linear flow, and Green-function influence matrices for rectangular reservoirs, in JAX [@bradbury2018jax]. Because these forward models are exact, fast, and now differentiable, gradients with respect to any parameter flow through the semi-analytic solutions with machine precision, which unlocks gradient-based inversion, optimization, and uncertainty quantification that is otherwise blocked. The library reduces the number of forward solves needed for a well-posed multi-parameter inversion by one to two orders of magnitude relative to derivative-free methods, and it scales favorably with the number of parameters.
 
+## Code metadata
+
+| Nr | Code metadata description | Please fill in this column |
+|----|---------------------------|---------------------------|
+| C1 | Current code version | v0.1.0 |
+| C2 | Permanent link to code/repository used for this code version | https://doi.org/10.5281/zenodo.24990763 |
+| C3 | Permanent link to Reproducible Capsule | — |
+| C4 | Legal Code License | MIT |
+| C5 | Code versioning system used | git |
+| C6 | Software code languages, tools, and services used | Python, JAX |
+| C7 | Compilation requirements, operating environments & dependencies | Python ≥ 3.9; JAX, NumPy, SciPy |
+| C8 | If available Link to developer documentation/manual | https://github.com/rwyin08-bit/diffsemi |
+| C9 | Support email for questions | rwyin08@gmail.com |
+
 # Statement of need
 
 Semi-analytic models, Green functions, Laplace-domain modal sums, and line-source solutions, are the workhorse of pressure-transient analysis and rate-transient analysis because a single forward evaluation costs microseconds rather than the minutes of a numerical reservoir simulator. This speed makes them the natural engine for any workflow that calls the forward model many times: history matching, uncertainty quantification by Monte Carlo or Markov-chain Monte Carlo, and well-placement optimization. Those workflows, however, are almost always driven by derivative-free optimizers or finite-difference gradients, because semi-analytic solutions have not exposed analytic gradients. Derivative-free methods suffer from the curse of dimensionality, and finite differences cost one additional forward solve per parameter and introduce truncation error.
